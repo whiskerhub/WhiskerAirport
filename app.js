@@ -156,71 +156,22 @@ document.querySelectorAll(".btn, .icon-btn").forEach(b=>{
   b.addEventListener("click", ()=>{ if(b.id!=="soundBtn") sfxClick(); });
 });
 
-/* ============================== CAT SVG ============================== */
-
-let catSvgUid = 0;
-function catSVG(cat, opts){
-  opts = opts || {};
-  const size = opts.size || 104;
-  const [furA, furB] = cat.fur;
-  const uid = "cat"+(catSvgUid++);
-  const stripes = cat.stripes ? `
-    <g clip-path="url(#clip-${uid})" opacity="0.28">
-      <path d="M14 34 L34 24 M20 46 L44 32 M18 58 L46 46 M26 70 L54 58" stroke="#000" stroke-width="4" stroke-linecap="round"/>
-    </g>` : "";
-  return `
-  <svg viewBox="0 0 104 104" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="furGrad-${uid}" cx="38%" cy="30%" r="75%">
-        <stop offset="0%" stop-color="${furA}"/>
-        <stop offset="100%" stop-color="${furB}"/>
-      </radialGradient>
-      <clipPath id="clip-${uid}"><circle cx="52" cy="58" r="34"/></clipPath>
-    </defs>
-    <ellipse cx="52" cy="96" rx="30" ry="6" fill="#1c3144" opacity="0.12"/>
-    <path class="tail-sway" d="M78 78 C 96 76, 100 58, 88 48" fill="none" stroke="url(#furGrad-${uid})" stroke-width="9" stroke-linecap="round"/>
-    <path d="M24 40 L14 12 L38 30 Z" fill="url(#furGrad-${uid})"/>
-    <path d="M80 40 L90 12 L66 30 Z" fill="url(#furGrad-${uid})"/>
-    <path d="M24 38 L19 20 L34 30 Z" fill="#ffd3de" opacity="0.85"/>
-    <path d="M80 38 L85 20 L70 30 Z" fill="#ffd3de" opacity="0.85"/>
-    <circle cx="52" cy="58" r="34" fill="url(#furGrad-${uid})"/>
-    ${stripes}
-    <ellipse cx="38" cy="70" rx="7" ry="4.5" fill="#fff" opacity="0.55"/>
-    <ellipse cx="66" cy="70" rx="7" ry="4.5" fill="#fff" opacity="0.55"/>
-    <g class="blink">
-      <ellipse cx="42" cy="56" rx="4.2" ry="5.6" fill="#1c3144"/>
-      <ellipse cx="62" cy="56" rx="4.2" ry="5.6" fill="#1c3144"/>
-      <circle cx="43.3" cy="53.5" r="1.3" fill="#fff"/>
-      <circle cx="63.3" cy="53.5" r="1.3" fill="#fff"/>
-    </g>
-    <path d="M48 65 Q52 68 56 65" stroke="#1c3144" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M52 62 L48 65 M52 62 L56 65" stroke="#1c3144" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M50 60 L52 63 L54 60 Z" fill="#ff6f91"/>
-    <g stroke="#1c3144" stroke-width="1.6" opacity="0.55" stroke-linecap="round">
-      <path d="M20 60 L34 58 M18 66 L34 64 M70 58 L84 60 M70 64 L86 66"/>
-    </g>
-  </svg>`;
-}
+/* ============================== KEDİLER (piksel) ============================== */
+const CAT_SRC = {
+ "Pamuk": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABi0lEQVR4Xu2WMUoEUQyGx8HGA3gBBWVgWxu9wVYDVrYeQ7D1FCJ2VoLV3sBtbIVFQQ+gvVbuyr+7eWTeJnkJ6mIxHyw7MO8l/yR5L6mqHoG9ncPZbwfGbRMLvz7eZu4NDiybm9r+yeNd1QzaeSSeX8cbDj8r0EfAloYqANBGCImKgHPLMVFryuqbh/QKhiIpyZ1zWzlmBLBxenKQokEpKcG/3HIOTAGADECIJ6QptCyCFkUBFIEotK8kpFPd3sL5Cc2g7ZwqtQjXRS8gRWAd+afLjd8pxVOAouGUjmJ0vasGnl7uQzUZWe8S0F5Pqub80i0ist4l4C+ZX0RWAUZz6l1PF1KxCKWiq7e2xaBMP9+LRerqhrwBcVYcX40Wr0+Hi8a1FAYhnX3LxmT2FRqbMI5JPw7WAvzzZ45mJx/3iimQwDHb3z1Kx40/R3F3Qy3vGnkaCLMbYu7Lq5jQDEp4nQNx2i1Ns9YpkKCPkgZbc9zmTWN0eyEa1xgen6VX1kRtCuBEpmJgOe35V3wDaXQYjjnvRE8AAAAASUVORK5CYII=",
+ "Zeytin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABe0lEQVR4Xu2WMW4CQQxFhyg9XCFI2TYNVS6AImi5RnKW5Bq0SIQDJBVNSiYKXAFOQORRvPEaj+0hBFHsa3alnR3/sf+MJ4QWgap/vz91YnJzXvFAMPC2qk4qQpvzOrdSEBFCSJmI6/fOMRnBVf/MJZIVAJAf96UicNUWByVAZpNJ/V5aEh6czsVRMwA/jqdTmg2XOWnKteCAKgDACUCIVkuOFRgxBWAGSsH/LCENd3uN8xc+Y2zsqqwJz0UroM7AOeqPhxvtC+YuANNQrK1YOt7lgdXXW5EnS8a7BLzGUXie99wiSsa7BPwnyQOWAZ8etkUarPHY6qHDmiaUTNe/SXeFA9abKI7XEAXQBkThgV8Gd+nz4/IjPfE7CKHk5gPqXmCVgQZfLGZhOBynJ4Dv8ES4CArtB2YJJHhAFHQM7m6Yq3uOXAbUbgiu5CeZJ6Ucb/CGByjWbVbbBRK4KOliq163adPo9vwnIbDb/p4d2o1aFSBlxYsWtOWi+AYJf6ohyoO7QgAAAABJRU5ErkJggg==",
+ "Boncuk": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB0UlEQVR4Xu2WIU9DMRDHywIGN0UIhiAgWYJ5agEEdhqJISgEmcSgMeBQKLIvgCPZF2AE9QwJyUggGEIwzGEQI1e4cu279q6DAGI/815e2/tf7659Z8wYhsWFleFPB0ZtEya+nO8O1QsUpGxOxtZfHRem2TY2Erf3lxMKnQq4CbAVI+oAgAvBkVwnQDwljNRintWfW24IDOWkJBSntkKSEYCFg5muiwamRILuPCUOJB0A0AA4ogkpIgkjogMYAY6b8tp+bhTLlWFcJzni1QDNHRiIiaMwhfsGUDtcLUWL8Lf4cwfEGuDAnNPcc3WgwUVAe3F8l7AOxAg026WnKR3F3PmqGujf9bI2njPfi0B4lDCv60ebZnZn3jydPKgcCefHjmjlJhy1kCQqdjtfabURkApQu3NEmo+/evjDikXIFV292GA3PSjPxCINYWtgdW7PXaOUinD39WO4NW0fOA6OeOs+f+29x0P7mabEdTpSGqj40tq+6V8c2CeA7/BEQicocFSxwRFTwBEKokOj4PV6qSjE8h4jFgG6e8C7iCAs4U2mCWmIVhxgu12pm02dAg7cFNfYJttt2oiebk2xxmNsd97cECeMJB2g5HTFQEp0zL/iHa2n3f22QD1+AAAAAElFTkSuQmCC",
+ "Sarman": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABw0lEQVR4Xu2Xr04DQRDGF4IlVRgSEAhAYDBNIAiCa7A8QxEkvEA1L9Ckgj4Dvq5B8CfBYBCUBCQG1fAAkNnLdzc3N7uzdzSA6M/c5W5v5tuZ2Z095+YobG7sf806MCGbi9IRDXw4dzMVEbO5FJopiWj3s0i8vN0tNIkIZk22QgQFEPiQhNQVgVlbVFIAWsu9/L5uSqRzbksSjQB9OP28yKOBlFjwkMecE1EBBAyQkFguJZZjYApABDQen979492d1cprfGcJKVV3auGQY3LKBeCZRbtfXlXBIvwt/lyAWQMayDnPvVYHKeQRSM3/T5F7ihkBKhqOtRTrjk+qgcnrba2J1xlfigCWFUBee8dr7mTbuavn9SQhcry061yxb5QENC0ki4rdcfGFF2AVYOrMgTUerZ46rFmEWtG1Ol110tPR0CxSiVoDh3sDP072gYrjm5XM3sGHv+A9CeGgH1zfn/nHPCV5L7DSwJ1vdYZuMur6K4F7ugIpgsP7gZkCDekQgpqQ3A1DeQ8RikC0G1JVyp0sJaSSVOeEetq1TrOxVaCBSWkH2+hxm/9MXB5lp59UTsfFbhc7UUcFcOr+LcWczvlXfAOXLMaK2LYtIgAAAABJRU5ErkJggg==",
+ "Minnoş": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABsklEQVR4Xu2Xv0oDQRDGT1Gw9BksFEFIn8YuZbTyCcQmvd1VIU36NGKR2i6WdhbaC0JQ0GdIKVhEvpU55/ZmZ+bOnFjkByEhmZ357tvZP8myNQL7e93lqo1J5dyMCyFweLK7UhFazooAgkT8xg2MpeIptjSrIQLks+7y9f1xQ4tNOWmRdODsaFBxw0pGxE/Nc8WoDmDgzfMkjIEbcMIjgpwDWnGgCuAJPo4/s/6PKSY799tmjEsACjeBxllCSj3A5w4Jmhbn8DzS8habsD+4aPLQKqmcFQFtFCek3Mll+FcUAjD/T3eXrddFDb67msuw0xuXRCHB7eRKFAqLpXgN1xS8vD0UOVLFAf3G4y1cAk6n8+wwv7ZyFdSJdwlok9ADVgPOh+e1NFjx6KNObxxOWLMJtaaT4AeRZ08RpwD7t7WHA5x01mkHtHxBAKzgy8c6B/LZIiQ+GI3CC9B3EnE+1KILjqsJYyu/7waL8M4/czz2g9I1y2pGbQ/wFudPD0oOxFMR43kqLSYuXnGAoL06dTZoW7EE9Zd0sVVvuvzQ4MvLA29KqTChCuDU/X+gFV3zr/gCzALFcynkQhIAAAAASUVORK5CYII=",
+ "Duman": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABj0lEQVR4Xu2WP0pDQRDGVxGP4AECeoWAjUJQSGNh4Q1yAzvBoJAuJ9BK7CwsBAkoghYJ5AgqBryGzZN54XuZLDt/1miweL8mgbcz8+3s93ZeCDUJthrbxW83xp2TFl5c3xfuAAdazlUp/vjspAxcRAjiKZfEmrYBBPa7veJtMlpxbLaCimuFgdiBztcsGbrhFRAX57li1A5Q4OX6NIREUCc8IvjOteKEKoBAAhLiaSmwCgNTADqQC+IsIXPG8hpnEfrdXuCGFk24LGoBVQeWcf54nfntar4FZBqO9Srmrnd54PVjmOXJnPUuAZ9XG+Hh9N0tIme9S8BfUnrAMuD++WaWBms95gpdSKYJU6Zr7TSTgp5exqZJXdOQDyBOXLjxOC4fT/amgvCchHCkfEQ1C6xj4MXbuwdh8HxX/hL4T78gFsHh88A8ghRxQQj6Ce5pKJ27hNQBdRqSK+ObzNPSGG/xOQ9wcFdL1672FqTAplIftuqXLh8a7aPDZHKJwc1t9ShVGKgCUl3xohWt+Vd8A9q4vD3XH4rtAAAAAElFTkSuQmCC",
+ "Pati": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB2ElEQVR4Xu2XsUoDQRCGz8PGIlj5AoongZSawrxBCglaSToLS0sLBTstLFNa2ImVEizyBlqopSAK+gBaScBURvkTZpndm9m9O05IkQ/CHezezr/zzyybKJoikCyu/5adGG3N2A2Eifd7UakisOZykohrzmo7hYh6Z5yJ1/e7mSIZoV0juIYqAEAEgJC8ImjXIVIWEPOVQ/Oe15KswYE3AxDx1T822SBLQvhS7uIVACgTEEKWVHa7ooaNzf2QthSqBS7ckv5ZKzVeJDiwBFALumD3ZIXGzfWpOkZIrei1IBS0DFQLigTPkgWXzDXwXxgL4P/zU1cssDy4WXCLEzGqtZY52IJtWO/Y4akVNao1u0MQkJA6JWUBetzt85e3W7OINO7C53OkGlFrgAdqHzWi1ba66RR55k9GEVIBajxeZN89CM3nhRgsQl5ERDy3ICoaDj7F+T5EAfHlw+ib4faa9W0q8HlvPL7THD1oHEI42noWsOHn+0P9cTAX4MnfOb61+P0waIEE2mxlqWHajb/nxbrr+YpR813DtYHAQcWvd1YbYsA9yQhtQYmswYF42yWPpA7gxebiCwyki633us2LpXd1Iu5Wo7l1YIakwIRXACfvvyVf0CkTxR8KuRspzuo/1AAAAABJRU5ErkJggg=="
+};
 
 function mountCat(container, cat){
-  const cv = document.createElement("canvas"); cv.width = cv.height = 40;
   const img = new Image();
-  img.onload = ()=>{
-    // keskin piksel: yarı saydamları temizle, renkleri sadeleştir, koyu kontur ekle
-    const x = cv.getContext("2d"); x.drawImage(img, 0, 0, 40, 40);
-    const d = x.getImageData(0,0,40,40), p = d.data;
-    const solid = i => p[i+3] > 120;
-    const mask = []; for(let i=0;i<p.length;i+=4) mask.push(solid(i));
-    for(let n=0;n<1600;n++){
-      const i = n*4, cx = n%40, cy = (n/40)|0;
-      if(mask[n]){ for(let k=0;k<3;k++) p[i+k] = Math.min(255, Math.round(p[i+k]/32)*32); p[i+3]=255; }
-      else if((cx>0&&mask[n-1])||(cx<39&&mask[n+1])||(cy>0&&mask[n-40])||(cy<39&&mask[n+40])){ p[i]=38; p[i+1]=34; p[i+2]=58; p[i+3]=255; }
-      else p[i+3]=0;
-    }
-    x.putImageData(d,0,0);
-  };
-  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(catSVG(cat, {}).trim().replace("<svg ", '<svg width="104" height="104" '));
-  container.innerHTML = ""; container.appendChild(cv);
+  img.src = CAT_SRC[cat.name] || CAT_SRC.Pati;
+  img.alt = cat.name;
+  container.innerHTML = ""; container.appendChild(img);
 }
 
 /* ============================== PARALLAX CLOUDS ============================== */
