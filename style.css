@@ -337,3 +337,10 @@ main{position:relative; z-index:1; max-width:640px; margin:0 auto; padding:28px 
 .pause-box h2{margin-top:0;}
 
 footer{text-align:center; color:var(--ink-soft); font-weight:700; font-size:.75rem; padding:22px 0 12px; opacity:.7; position:relative; z-index:1;}
+
+/* ================= piksel uçuş ================= */
+#gameCanvas{image-rendering:pixelated; cursor:pointer; user-select:none; -webkit-user-select:none; max-height:68vh; width:auto; max-width:100%; margin:0 auto;}
+.canvas-wrap{width:fit-content; max-width:100%; margin:0 auto;}
+.lives span{width:14px; height:14px; border-radius:3px; background:var(--pink);}
+.progress-plane{width:38px; height:24px; top:-6px; image-rendering:pixelated; background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAoCAYAAABOzvzpAAACPElEQVR4Xu2ZPUvDUBSG48cmOFkERwfB0eCiiPgTSldHO4hTZ1EHK86dxKGOrtKfICK6SBwFBwcHQXQSXK2c2NPeJvfjnCQ3beJ9xvY2N+/b955zmnqew/GvmZCpX1pc7+pceX65k36uiExHbxrELx+29Vqa9W5ZTIgZINLxWzEjqkHDCw0qiQmxKJMS0OOpWS/8cZjUZ738pDIAjoKpYI47qQwAim5CagOKbkLMAGhvUNy4FDUJmSQAKaIJ2jkgKeNQGKmDGsuAy9qc2ZNax7wmB/yVajjOm4yQjsLR+yMJ7zEzW8lB3jDfXx+xPYPHvy8CjNCZMDQJQnTxg2XCX6kqkyAdhdOY8DpV8U5v3/v+na8N6qyN93bvf6TflbhvLwlSE6RtEBxLiig+io33gP2N+dheKmOiZNoGR4XOWARSLetOpTBABSUFyidCaepAnlBEYj2QFUPWHABsX30m0pdkvAaMT6dIqOcXqQHQN6F/Zp0CjhgwjLPehKoVshPAGYoQ2JwjBsRnbb4KpQHUFATBm/LiFFRHQ2zF7YszyqUGhvsLQ+t1g5A2ARQTxM24ZoD4xsGRt7W5KhV4ffMQvl7f2TOaEBUtpo88CqvA/pk0lrIjgOJNtE6O+0s4+2OC2D+GZOBF8BcWF87518GZUE3CEVYRpF4UsfFcgHsPJkY2CUIqxHirgBqBZC0eYCUga0ITiM8fbYgHrP3JifEHkaq/2KjToS3xuRhgwqY4CtZqAEUYZY3D4XA4LPILbw0FEqD9lQoAAAAASUVORK5CYII=") center/contain no-repeat;}
+.progress-flag{width:12px; height:22px; top:-6px; background:repeating-conic-gradient(#26223a 0 25%, #fff 0 50%) 0 0/8px 8px;}
