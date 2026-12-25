@@ -4,28 +4,28 @@
 /* ============================== DATA ============================== */
 
 const DESTINATIONS = {
-  paris:  { name:"Paris", flag:"🇫🇷", landmark:"🗼",
-    obstacles:[{e:"🗼",l:"Eyfel Kulesi"},{e:"🥐",l:"kaçak kruvasan"},{e:"🧀",l:"uçan peynir tekeri"}],
+  paris:  { name:"Paris", flag:"", landmark:"",
+    obstacles:[{e:"",l:"Eyfel Kulesi"},{e:"",l:"kaçak kruvasan"},{e:"",l:"uçan peynir tekeri"}],
     jokes:["Paris'e indi inmesine ama valizinde artık bir kruvasan var.","Eyfel Kulesi'ne çok yaklaştı, tüyleri hâlâ diken diken."],
     confetti:["#5b8def","#ffffff","#ff6f91"] },
-  italy:  { name:"İtalya", flag:"🇮🇹", landmark:"🍕",
-    obstacles:[{e:"🍍",l:"ananaslı pizza"},{e:"🍝",l:"uçan spagetti"},{e:"🛶",l:"başıboş gondol"}],
+  italy:  { name:"İtalya", flag:"", landmark:"",
+    obstacles:[{e:"",l:"ananaslı pizza"},{e:"",l:"uçan spagetti"},{e:"",l:"başıboş gondol"}],
     jokes:["İtalya'ya vardı ve ilk sözü 'ananas pizzaya konur mu' oldu.","Gondolun içine düşmemek için son anda kanat çırptı."],
     confetti:["#4caf50","#ffffff","#e53935"] },
-  japan:  { name:"Japonya", flag:"🇯🇵", landmark:"🗻",
-    obstacles:[{e:"🍣",l:"fırlayan suşi"},{e:"🎏",l:"koi bayrağı"},{e:"🗻",l:"Fuji Dağı"}],
+  japan:  { name:"Japonya", flag:"", landmark:"",
+    obstacles:[{e:"",l:"fırlayan suşi"},{e:"",l:"koi bayrağı"},{e:"",l:"Fuji Dağı"}],
     jokes:["Fuji Dağı'nı sıyırarak geçti, suşi tabağını devirmeden indi.","İniş anonsunu miyavlayarak dinledi."],
     confetti:["#ffffff","#e53935","#ffc93c"] },
-  egypt:  { name:"Mısır", flag:"🇪🇬", landmark:"🐫",
-    obstacles:[{e:"🔺",l:"piramit"},{e:"🐫",l:"aceleci deve"},{e:"🧻",l:"mumya sargısı"}],
+  egypt:  { name:"Mısır", flag:"", landmark:"",
+    obstacles:[{e:"",l:"piramit"},{e:"",l:"aceleci deve"},{e:"",l:"mumya sargısı"}],
     jokes:["Piramidin gölgesine kondu, deveyle göz göze geldi.","Mumya sargısına dolaşmadan indi, gurur duyulası bir iniş."],
     confetti:["#ffc93c","#e0a015","#8a6d3b"] },
-  mexico: { name:"Meksika", flag:"🇲🇽", landmark:"🌵",
-    obstacles:[{e:"🌮",l:"uçan taco"},{e:"🌵",l:"kaktüs"},{e:"🎉",l:"konfeti patlaması"}],
+  mexico: { name:"Meksika", flag:"", landmark:"",
+    obstacles:[{e:"",l:"uçan taco"},{e:"",l:"kaktüs"},{e:"",l:"konfeti patlaması"}],
     jokes:["Taco'ya çarpmadan sıyırdı, kaktüse selam çaktı.","Konfetilerin arasından süzülerek indi."],
     confetti:["#4caf50","#e53935","#ffc93c"] },
-  usa:    { name:"Amerika", flag:"🇺🇸", landmark:"🍔",
-    obstacles:[{e:"🍔",l:"dev hamburger"},{e:"🗽",l:"Özgürlük Heykeli"},{e:"⚾",l:"beyzbol topu"}],
+  usa:    { name:"Amerika", flag:"", landmark:"",
+    obstacles:[{e:"",l:"dev hamburger"},{e:"",l:"Özgürlük Heykeli"},{e:"",l:"beyzbol topu"}],
     jokes:["Özgürlük Heykeli'ni turlayıp hamburgeri ıskaladı.","Beyzbol topundan son anda kaçtı, alkışları hak etti."],
     confetti:["#3c5bdb","#e53935","#ffffff"] }
 };
@@ -97,7 +97,7 @@ async function saveGame(){
 /* ============================== HELPERS ============================== */
 
 function $(id){ return document.getElementById(id); }
-function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(id).classList.add("active"); }
+function show(id){ document.body.classList.toggle("flying", id==="screen-flight"); document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); $(id).classList.add("active"); }
 function rand(a,b){ return Math.random()*(b-a)+a; }
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
@@ -145,7 +145,7 @@ function sfxWhoosh(){ tone(300,.35,"sine",.08); tone(180,.4,"sine",.06,.08); }
 function sfxClick(){ tone(600,.06,"triangle",.08); }
 function sfxCoinBuy(){ tone(660,.1,"triangle",.12); tone(990,.12,"triangle",.1,.06); tone(1320,.16,"triangle",.09,.12); }
 
-function updateSoundBtn(){ $("soundBtn").textContent = state.soundOn ? "🔊" : "🔇"; }
+function updateSoundBtn(){ $("soundBtn").textContent = state.soundOn ? "SES" : "SESSİZ"; }
 $("soundBtn").addEventListener("click", ()=>{
   state.soundOn = !state.soundOn;
   updateSoundBtn(); saveGame();
@@ -203,7 +203,24 @@ function catSVG(cat, opts){
 }
 
 function mountCat(container, cat){
-  container.innerHTML = catSVG(cat, {});
+  const cv = document.createElement("canvas"); cv.width = cv.height = 40;
+  const img = new Image();
+  img.onload = ()=>{
+    // keskin piksel: yarı saydamları temizle, renkleri sadeleştir, koyu kontur ekle
+    const x = cv.getContext("2d"); x.drawImage(img, 0, 0, 40, 40);
+    const d = x.getImageData(0,0,40,40), p = d.data;
+    const solid = i => p[i+3] > 120;
+    const mask = []; for(let i=0;i<p.length;i+=4) mask.push(solid(i));
+    for(let n=0;n<1600;n++){
+      const i = n*4, cx = n%40, cy = (n/40)|0;
+      if(mask[n]){ for(let k=0;k<3;k++) p[i+k] = Math.min(255, Math.round(p[i+k]/32)*32); p[i+3]=255; }
+      else if((cx>0&&mask[n-1])||(cx<39&&mask[n+1])||(cy>0&&mask[n-40])||(cy<39&&mask[n+40])){ p[i]=38; p[i+1]=34; p[i+2]=58; p[i+3]=255; }
+      else p[i+3]=0;
+    }
+    x.putImageData(d,0,0);
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(catSVG(cat, {}).trim().replace("<svg ", '<svg width="104" height="104" '));
+  container.innerHTML = ""; container.appendChild(cv);
 }
 
 /* ============================== PARALLAX CLOUDS ============================== */
@@ -212,12 +229,9 @@ function spawnClouds(){
   for(let i=0;i<6;i++){
     const c = document.createElement("div");
     c.className = "cloud";
-    const w = rand(80,170), h = w*0.55;
-    c.style.width = w+"px"; c.style.height=h+"px";
-    c.style.top = rand(3,42)+"vh";
+    c.style.top = rand(12,70)+"vh";
     c.style.animationDuration = rand(34,68)+"s";
     c.style.animationDelay = "-"+rand(0,60)+"s";
-    c.innerHTML = `<svg viewBox="0 0 100 55"><ellipse cx="30" cy="35" rx="28" ry="18" fill="#fff" opacity="0.95"/><ellipse cx="58" cy="25" rx="26" ry="22" fill="#fff" opacity="0.95"/><ellipse cx="78" cy="38" rx="20" ry="15" fill="#fff" opacity="0.95"/></svg>`;
     layer.appendChild(c);
   }
 }
@@ -272,7 +286,7 @@ function startShift(){
 function nextCatCheckin(){
   if(state.queueIndex >= CATS.length){
     state.queueIndex = 0;
-    toast("Vardiya tamamlandı! Yeni kediler geldi 🐾");
+    toast("Vardiya tamamlandı! Yeni kediler geldi");
   }
   state.currentCat = Object.assign({}, CATS[state.queueIndex]);
   state.currentCat.flight = "WA" + Math.floor(100+Math.random()*899);
@@ -286,7 +300,7 @@ function nextCatCheckin(){
   $("queueNote").textContent = "Sıradaki yolcu — " + (state.queueIndex+1) + " / " + CATS.length;
   $("ciName").textContent = state.currentCat.name;
   const dest = DESTINATIONS[state.currentCat.dest];
-  $("ciDest").textContent = dest.flag + " " + dest.name + " uçuşu";
+  $("ciDest").textContent = dest.name + " uçuşu";
   $("ciGreeting").textContent = "\u201C" + state.currentCat.greet + "\u201D";
   mountCat($("ciAvatar"), state.currentCat);
 
@@ -309,13 +323,13 @@ $("btnCheckTicket").addEventListener("click", ()=>{
   $("fFlight").textContent = cat.flight;
   $("fSeat").textContent = cat.seat;
   $("fGate").textContent = cat.gate;
-  $("fDest").textContent = dest.flag + " " + dest.name;
+  $("fDest").textContent = dest.name;
   $("ticketDetails").style.display = "block";
   $("stampEl").classList.add("show");
   sfxStamp();
   $("btnCheckTicket").disabled = true;
   $("stepLuggage").style.display = "block";
-  toast("Bilet onaylandı 🎫");
+  toast("Bilet onaylandı");
 });
 
 $("btnWeigh").addEventListener("click", ()=>{
@@ -340,14 +354,14 @@ $("btnWeigh").addEventListener("click", ()=>{
       const fee = Math.ceil(over*8);
       box.innerHTML = `
         <div class="over-box">
-          <b>🚨 ${over.toFixed(1)} kg fazla!</b>
+          <b> ${over.toFixed(1)} kg fazla!</b>
           <div class="speech" style="margin-top:8px;">"${state.currentCat.excuse}"</div>
           <div class="actions"><button class="btn pink" id="btnFee">Ücret Al (+${fee}), uçak ağır</button><button class="btn ghost" id="btnDrop">Fazlayı Bırak, uçak hafif</button></div>
         </div>`;
       $("btnFee").addEventListener("click", ()=>{
         addCoins(fee); sfxCoinBuy();
         state.overweightFeeBanked = fee;
-        box.innerHTML = `<div class="ok-box">✅ Ücret alındı, valiz kabul edildi.</div>`;
+        box.innerHTML = `<div class="ok-box"> Ücret alındı, valiz kabul edildi.</div>`;
         revealBoardStep();
       }, {once:true});
       $("btnDrop").addEventListener("click", ()=>{
@@ -356,7 +370,7 @@ $("btnWeigh").addEventListener("click", ()=>{
         revealBoardStep();
       }, {once:true});
     } else {
-      box.innerHTML = `<div class="ok-box">✅ Valiz uygun ağırlıkta, sorun yok.</div>`;
+      box.innerHTML = `<div class="ok-box"> Valiz uygun ağırlıkta, sorun yok.</div>`;
       revealBoardStep();
     }
   }
@@ -373,7 +387,7 @@ $("btnBoard").addEventListener("click", ()=>{
   show("screen-boarding");
   sfxWhoosh();
   const dest = DESTINATIONS[state.currentCat.dest];
-  $("boardDestText").textContent = state.currentCat.name + " " + dest.flag + " " + dest.name + " uçuşuna bindiriliyor…";
+  $("boardDestText").textContent = state.currentCat.name + " " + dest.name + " uçuşuna bindiriliyor…";
   animatePreview();
   let n = 3;
   $("countdownEl").textContent = n;
@@ -393,8 +407,8 @@ $("btnBoard").addEventListener("click", ()=>{
 
 /* ============================== FLIGHT GAME (dokun, yüksel) ============================== */
 
-const VW = 360, VH = 558;          // oyun alanı (her ekranda aynı fizik)
-const PX = 95, GROUND = VH - 26;
+const VW = 360; let VH = 600;          // oyun alanı (her ekranda aynı fizik)
+const PX = 95; let GROUND = VH - 26;
 const GATES = 16, SPACING = 215;
 const FUEL = { az:{taps:40, extra:0}, orta:{taps:55, extra:40}, tam:{taps:75, extra:90} };
 
@@ -403,6 +417,8 @@ let game = null, rafId = null;
 function startFlight(){
   show("screen-flight");
   const canvas = $("gameCanvas");
+  const wr = $("canvasWrap");
+  VH = clamp(Math.round(VW * wr.clientHeight / wr.clientWidth), 420, 800); GROUND = VH - 26;
   canvas.width = VW*2; canvas.height = VH*2;
   const ctx = canvas.getContext("2d");
   ctx.setTransform(2,0,0,2,0,0);
@@ -577,12 +593,12 @@ function render(now){
   // yakıt
   box(ctx,10,10,104,14,"#26223a");
   box(ctx,12,12,Math.round(100*game.fuel/game.fuelMax),10, game.fuel/game.fuelMax < 0.25 ? "#e8564a" : "#ffc93c");
-  ctx.textAlign="left"; ctx.font="bold 11px 'Space Mono', monospace"; ctx.fillStyle="#26223a";
+  ctx.textAlign="left"; ctx.font="bold 11px Piksel, monospace"; ctx.fillStyle="#26223a";
   ctx.fillText("YAKIT "+game.fuel, 10, 38);
-  ctx.textAlign="right"; ctx.font="bold 14px 'Space Mono', monospace";
+  ctx.textAlign="right"; ctx.font="bold 14px Piksel, monospace";
   ctx.fillText(game.passed+" / "+GATES, VW-10, 22);
 
-  ctx.textAlign="center"; ctx.font="bold 15px 'Space Mono', monospace";
+  ctx.textAlign="center"; ctx.font="bold 15px Piksel, monospace";
   game.particles.forEach(p=>{ ctx.fillStyle=p.color; ctx.fillText(p.text,p.x,p.y); });
   if(!game.started){
     ctx.fillStyle="#26223a";
@@ -622,10 +638,10 @@ function endFlight(failed){
   sfxWhoosh();
 
   const dest = game.dest;
-  $("landLandmark").textContent = failed ? "" : dest.landmark;
-  $("landTitle").textContent = failed ? "Acil iniş!" : state.currentCat.name + " " + dest.flag + " " + dest.name + "'a indi!";
+  $("landLandmark").style.backgroundImage = `url(${PLANE_SRC[state.selected]})`;
+  $("landTitle").textContent = failed ? "Acil iniş!" : state.currentCat.name + " " + dest.name + "'a indi!";
   $("landJoke").textContent = failed ? state.currentCat.name + " bu sefer varamadı. Yükü ve yakıtı bir daha düşün." : pick(dest.jokes);
-  $("earnCoins").textContent = "+" + coinsEarned + " 🪙";
+  $("earnCoins").textContent = "+" + coinsEarned;
   $("earnHits").textContent = game.hits;
 
   show("screen-landing");
@@ -674,8 +690,8 @@ function renderShop(){
       <div class="pinfo"><h3>${p.name}</h3><p>${p.desc}</p></div>
       <div class="pact">
         ${owned
-          ? `<button class="btn ${equipped ? 'ghost':'secondary'}" data-act="equip" data-id="${p.id}" ${equipped?'disabled':''}>${equipped ? 'Takılı ✓' : 'Seç'}</button>`
-          : `<span class="price-tag">${p.price} 🪙</span><button class="btn" data-act="buy" data-id="${p.id}">Satın Al</button>`
+          ? `<button class="btn ${equipped ? 'ghost':'secondary'}" data-act="equip" data-id="${p.id}" ${equipped?'disabled':''}>${equipped ? 'Takılı' : 'Seç'}</button>`
+          : `<span class="price-tag">${p.price} <i class="coin"></i></span><button class="btn" data-act="buy" data-id="${p.id}">Satın Al</button>`
         }
       </div>`;
     wrap.appendChild(card);
@@ -692,12 +708,12 @@ function renderShop(){
           state.owned.push(id);
           state.selected = id;
           updateWalletDisplay(); saveGame(); sfxCoinBuy();
-          toast(plane.name + " hangara eklendi! 🎉");
+          toast(plane.name + " hangara eklendi!");
           renderShop();
-        } else { toast("Yeterli madeni paran yok 🪙"); }
+        } else { toast("Yeterli madeni paran yok"); }
       } else if(btn.dataset.act === "equip"){
         state.selected = id; saveGame(); renderShop();
-        toast("Uçak değiştirildi ✈️");
+        toast("Uçak değiştirildi");
       }
     });
   });
@@ -709,8 +725,7 @@ function mountHeroCat(){
   const demoCat = { name:"Pati", fur:["#f3e6cf","#e8d3ab"], stripes:true };
   const wrap = document.createElement("div");
   wrap.className = "avatar-frame";
-  wrap.style.width = "128px"; wrap.style.height = "128px";
-  wrap.innerHTML = catSVG(demoCat, {});
+  mountCat(wrap, demoCat);
   slot.appendChild(wrap);
 }
 
@@ -723,3 +738,8 @@ mountHeroCat();
 loadSave();
 
 })();
+
+/* telefonda çift dokunma / iki parmakla yakınlaştırmayı engelle */
+["dblclick","gesturestart","gesturechange"].forEach(t=> document.addEventListener(t, e=>e.preventDefault(), {passive:false}));
+document.getElementById("canvasWrap").addEventListener("touchstart", e=>e.preventDefault(), {passive:false});
+document.getElementById("progressPlane").style.backgroundImage = "url(" + ("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAoCAYAAABOzvzpAAACPElEQVR4Xu2ZPUvDUBSG48cmOFkERwfB0eCiiPgTSldHO4hTZ1EHK86dxKGOrtKfICK6SBwFBwcHQXQSXK2c2NPeJvfjnCQ3beJ9xvY2N+/b955zmnqew/GvmZCpX1pc7+pceX65k36uiExHbxrELx+29Vqa9W5ZTIgZINLxWzEjqkHDCw0qiQmxKJMS0OOpWS/8cZjUZ738pDIAjoKpYI47qQwAim5CagOKbkLMAGhvUNy4FDUJmSQAKaIJ2jkgKeNQGKmDGsuAy9qc2ZNax7wmB/yVajjOm4yQjsLR+yMJ7zEzW8lB3jDfXx+xPYPHvy8CjNCZMDQJQnTxg2XCX6kqkyAdhdOY8DpV8U5v3/v+na8N6qyN93bvf6TflbhvLwlSE6RtEBxLiig+io33gP2N+dheKmOiZNoGR4XOWARSLetOpTBABSUFyidCaepAnlBEYj2QFUPWHABsX30m0pdkvAaMT6dIqOcXqQHQN6F/Zp0CjhgwjLPehKoVshPAGYoQ2JwjBsRnbb4KpQHUFATBm/LiFFRHQ2zF7YszyqUGhvsLQ+t1g5A2ARQTxM24ZoD4xsGRt7W5KhV4ffMQvl7f2TOaEBUtpo88CqvA/pk0lrIjgOJNtE6O+0s4+2OC2D+GZOBF8BcWF87518GZUE3CEVYRpF4UsfFcgHsPJkY2CUIqxHirgBqBZC0eYCUga0ITiM8fbYgHrP3JifEHkaq/2KjToS3xuRhgwqY4CtZqAEUYZY3D4XA4LPILbw0FEqD9lQoAAAAASUVORK5CYII=") + ")";
