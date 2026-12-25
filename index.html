@@ -2,70 +2,26 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>WhiskerAirport 🐾✈️</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>WhiskerAirport</title>
 <link rel="stylesheet" href="style.css">
 </head>
-  <style>
-  .footer-links{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:14px;
-    flex-wrap:wrap;
-    margin-top:2px;
-
-    position:relative;
-    z-index:999999;
-  }
-
-  .footer-links a{
-    font-size:12px;
-    font-weight:700;
-    color:#5f868a;
-    text-decoration:none;
-    background:rgba(255,255,255,0.55);
-    padding:6px 12px;
-    border-radius:999px;
-    border:1px solid #4d7478;
-    transition:background .15s ease, transform .1s ease;
-
-    position:relative;
-    z-index:1000000;
-    pointer-events:auto;
-  }
-
-  .footer-links a:hover{
-    background:rgba(255,255,255,0.85);
-  }
-
-  .footer-links a:active{
-    transform:translateY(1px);
-  }
-</style>
 <body>
 
-<div id="grain"></div>
-<div id="vignette"></div>
 <div id="skyLayer">
-  <div id="sunGlow"></div>
+  
   <div id="cloudLayer"></div>
   <div id="mountainLayer"></div>
 </div>
 
 <header class="topbar">
   <div class="brand">
-    <span class="brand-badge">🐾</span>
     <span>Whisker<span class="brand-accent">Airport</span></span>
-    <small>GİŞE 3</small>
-  </div>
+    </div>
   <div class="topbar-right">
-    <button class="icon-btn ghost" id="soundBtn" title="Sesi aç/kapat" aria-label="Sesi aç/kapat">🔈</button>
-    <div class="wallet" id="walletDisplay"><span class="coin-ico">🪙</span><span id="walletNum">0</span></div>
-    <button class="btn ghost" id="shopBtn">🛫 Hangar</button>
+    <button class="icon-btn ghost" id="soundBtn" title="Sesi aç/kapat" aria-label="Sesi aç/kapat">SES</button>
+    <div class="wallet" id="walletDisplay"><span class="coin-ico"></span><span id="walletNum">0</span></div>
+    <button class="btn ghost" id="shopBtn"> Hangar</button>
   </div>
 </header>
 
@@ -80,10 +36,9 @@
       <div class="ticket-glow"></div>
       <div class="eyebrow">HAYALİ HAVAYOLU • KEDİ TERMİNALİ</div>
       <h1>WhiskerAirport'a<br>Hoş Geldiniz</h1>
-      <p class="lead">Bugün gişe sizde. Kedi yolcuları check-in yapın, valizlerini tartın,<br class="br-desktop"> sonra pilot koltuğuna geçip onları hedeflerine siz uçurun.</p>
+      <p class="lead">Bugün gişe sizde. Kedi yolcuları check-in yapın, valizlerini tartın, sonra pilot koltuğuna geçip onları hedeflerine siz uçurun.</p>
       <div class="hero-scene" id="heroCatSlot"></div>
-      <div class="runway-mini"><div class="runway-strip"></div></div>
-      <button class="btn btn-lg" id="startBtn"><span>Vardiyaya Başla</span> <span class="btn-emoji">✈️</span></button>
+      <button class="btn btn-lg" id="startBtn"><span>Vardiyaya Başla</span> <span class="btn-emoji"></span></button>
     </div>
   </section>
 
@@ -91,7 +46,7 @@
   <section class="screen" id="screen-checkin">
     <div class="queue-note" id="queueNote">Sıradaki yolcu</div>
     <div class="ticket" id="checkinTicket">
-      <div class="stamp" id="stampEl"><span>ONAYLANDI</span><small>🐾 WhiskerAirport</small></div>
+      <div class="stamp" id="stampEl"><span>ONAYLANDI</span><small> WhiskerAirport</small></div>
       <div class="checkin-head">
         <div class="avatar-frame" id="ciAvatar"></div>
         <div class="info">
@@ -163,51 +118,43 @@
   <section class="screen" id="screen-flight">
     <div class="flight-hud">
       <div class="lives" id="livesEl"></div>
-      <button class="icon-btn ghost" id="pauseBtn" title="Duraklat">II</button>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-      <div class="progress-plane" id="progressPlane"></div>
-      <div class="progress-flag" id="progressFlag"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-plane" id="progressPlane"></div>
+        <div class="progress-flag" id="progressFlag"></div>
+      </div>
+      <button class="icon-btn" id="pauseBtn" title="Duraklat">II</button>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="gameCanvas" width="720" height="1116"></canvas>
     </div>
-    <div class="flight-hint">Yükselmek için dokun ya da <kbd>Boşluk</kbd> tuşuna bas</div>
-  </section>
+    </section>
 
   <!-- LANDING -->
   <section class="screen" id="screen-landing">
     <div class="ticket postcard">
       <div class="confetti-layer" id="confettiLayer"></div>
-      <span class="landmark-big" id="landLandmark">🗼</span>
+      <span class="landmark-big" id="landLandmark"></span>
       <h2 id="landTitle">Vardık!</h2>
       <div class="joke" id="landJoke">-</div>
       <div class="earn-row">
-        <div class="earn-chip"><span class="lab">Toplanan</span><span class="num" id="earnCoins">+0 🪙</span></div>
+        <div class="earn-chip"><span class="lab">Toplanan</span><span class="num" id="earnCoins">+0</span></div>
         <div class="earn-chip"><span class="lab">Çarpma</span><span class="num" id="earnHits">0</span></div>
       </div>
       <div class="actions center">
         <button class="btn" id="nextCatBtn">Sıradaki Kedi</button>
-        <button class="btn ghost" id="shopFromLandBtn">🛫 Hangara Uğra</button>
+        <button class="btn ghost" id="shopFromLandBtn"> Hangara Uğra</button>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>WhiskerAirport 🐾 — eğlence amaçlı hayali bir havalimanı simülasyonudur.</footer>
-<div class="footer-links">
-    <a href="https://whiskerhub.github.io/WhiskerSearch" target="_blank" rel="noopener">🔍 WhiskerSearch</a>
-    <a href="https://whiskerhub.github.io/WhiskerShop" target="_blank" rel="noopener">🛍️ WhiskerShop</a>
-    <a href="https://whiskerhub.github.io/WhiskerStagram" target="_blank" rel="noopener">🌐 WhiskerStagram</a>
-  </div>
-  
 <div class="modal-overlay" id="shopModal">
   <div class="modal">
     <div class="modal-head">
-      <h2>🛫 Hangar</h2>
-      <button class="close-x" id="closeShop" aria-label="Kapat">✕</button>
+      <h2> Hangar</h2>
+      <button class="close-x" id="closeShop" aria-label="Kapat">X</button>
     </div>
     <p class="modal-sub">Kazandığın madeni paralarla yeni uçaklara geç.</p>
     <div id="planeList"></div>
