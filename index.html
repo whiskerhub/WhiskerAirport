@@ -135,6 +135,12 @@
 
       <div class="step" id="stepBoard" style="display:none;">
         <div class="step-title"><span class="step-dot">3</span> Uçağa Yönlendir</div>
+        <div class="limit-note">Yakıt: her dokunuş 1 harcar. Fazla yakıt uçağı ağırlaştırır.</div>
+        <div class="actions">
+          <button class="btn ghost" data-fuel="az">Az (40)</button>
+          <button class="btn" data-fuel="orta">Orta (55)</button>
+          <button class="btn ghost" data-fuel="tam">Tam (75)</button>
+        </div>
         <div class="actions">
           <button class="btn secondary" id="btnBoard">Uçağa Bindir</button>
         </div>
@@ -157,17 +163,17 @@
   <section class="screen" id="screen-flight">
     <div class="flight-hud">
       <div class="lives" id="livesEl"></div>
-      <button class="icon-btn ghost" id="pauseBtn" title="Duraklat">⏸️</button>
+      <button class="icon-btn ghost" id="pauseBtn" title="Duraklat">II</button>
     </div>
     <div class="progress-track">
       <div class="progress-fill" id="progressFill"></div>
-      <div class="progress-plane" id="progressPlane">✈️</div>
-      <div class="progress-flag" id="progressFlag">🏁</div>
+      <div class="progress-plane" id="progressPlane"></div>
+      <div class="progress-flag" id="progressFlag"></div>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
-      <canvas id="gameCanvas" width="600" height="620"></canvas>
+      <canvas id="gameCanvas" width="720" height="1116"></canvas>
     </div>
-    <div class="flight-hint">Uçağı sürükle ya da <kbd>←</kbd> <kbd>→</kbd> tuşlarıyla şeritler arasında geçiş yap</div>
+    <div class="flight-hint">Yükselmek için dokun ya da <kbd>Boşluk</kbd> tuşuna bas</div>
   </section>
 
   <!-- LANDING -->
@@ -210,7 +216,7 @@
 
 <div class="modal-overlay" id="pauseModal">
   <div class="modal pause-box">
-    <h2>⏸️ Duraklatıldı</h2>
+    <h2>Duraklatıldı</h2>
     <p class="modal-sub">Kedi kemerini bağlı tutuyor, bekliyoruz.</p>
     <div class="actions center">
       <button class="btn secondary" id="resumeBtn">Devam Et</button>
